@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f24735b8405b860d18bd123988dae2ca2c394c8bfb4aaf140fbebc308b303c08 -->
+<!-- phil-dev source-sha256=57e97311b48714f75f8fa754871b72b781a197d111dbb3a02e29290ee2bbaf2f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/rate-limit` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.3-alpha - 2026-12-18
+
+### Sécurité
+
+- Refuse `symfony/cache` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/cache` `CVE-2026-149635` (élevé) et `CVE-2026-149637` (élevé).
+
+## 0.1.2-alpha - 2026-11-29
+
+### Ajouté
+
+- `StoreLocality` lit un `RateLimiterBuilder` : le `limiter_builder` du framework, ou un constructeur défini à la main,
+  son stockage donné par position ou par nom, est aussi local que ce stockage, que partage chaque fabrique qu'il crée à
+  l'exécution. Un bundle qui construit ses limiteurs avec le constructeur remet `limiter_builder` à
+  `RateLimitGuard::watch()`.
+- `StoreLocality::BUILDER`, le constructeur du framework.
+- La documentation des limiteurs construits à l'exécution : ce que la garde en voit, et ce qu'elle ne peut pas voir.
 
 ## 0.1.1-alpha - 2026-11-17
 
